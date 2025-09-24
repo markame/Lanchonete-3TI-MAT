@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lanchonete.Views.TelaInicial"
+             Title="TelaInicial">
+
+    <ScrollView>
+        <VerticalStackLayout Margin="30,0,30,30" Spacing="20" Padding="20">
+
+            <!-- Cabeçalho -->
+            <StackLayout HorizontalOptions="Start">
+                <Label Text="Olá, user!"
+                       FontAttributes="Bold"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center" />
+            </StackLayout>
+
+            <!-- seus frames pequenos -->
+            <StackLayout Spacing="10" Orientation="Horizontal">
+                <Frame BorderColor="Black" CornerRadius="15" HeightRequest="90" WidthRequest="90" />
+                <Frame BorderColor="Black" CornerRadius="15" HeightRequest="90" WidthRequest="90" />
+                <Frame BorderColor="Black" CornerRadius="15" HeightRequest="90" WidthRequest="90" />
+                <Frame BorderColor="Black" CornerRadius="15" HeightRequest="90" WidthRequest="90" />
+            </StackLayout>
+
+            <StackLayout Spacing="20">
+                <Frame Margin="10" CornerRadius="20" HeightRequest="250" BorderColor="Black" />
+            </StackLayout>
+
+            <StackLayout>
+                <Label FontAttributes="Bold" Text="Comidas típicas" />
+            </StackLayout>
+
+            <!-- ===== CollectionView com 1 item estático ===== -->
+            <CollectionView Margin="40"
+                            ItemsLayout="VerticalList">
+                <CollectionView.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>ItemUnico</x:String>
+                    </x:Array>
+                </CollectionView.ItemsSource>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Padding="10" ColumnDefinitions="100,*">
+                            <StackLayout>
+                                <Frame CornerRadius="20">
+                            <!-- Imagem do prato -->
+                            <Image Grid.Column="0"
+                                   Source="panelada.png"
+                                   HeightRequest="80"
+                                   WidthRequest="80"
+                                   Aspect="AspectFill"
+                                   VerticalOptions="Center" />
+                                </Frame>
+                            </StackLayout>
+
+                            <!-- Texto e detalhe -->
+                            <StackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="4"
+                                         Margin="10,0,0,0">
+                                <Label Text="Panelada"
+                                       FontSize="18"
+                                       FontAttributes="Bold" />
+                                <Label Text="Iguaria Nordestina"
+                                       FontSize="14"
+                                       TextColor="Gray"
+                                       LineBreakMode="TailTruncation" />
+                            </StackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
